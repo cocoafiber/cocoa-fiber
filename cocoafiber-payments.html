@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CocoaFiber | Payments & Partnerships</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --cacao: #1C110D;
+    --mocha: #2A1912;
+    --mocha-2: #3A2419;
+    --line: #553729;
+    --oxblood: #5E1A20;
+    --ivory: #F3EBDD;
+    --champagne: #D8BE8A;
+    --soft: #C9B8A3;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: var(--sans);
+    background: var(--cacao);
+    color: var(--ivory);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+header {
+    padding: 22px 8%;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+}
+.brand { display: inline-flex; line-height: 0; transition: opacity .2s ease; }
+.brand:hover { opacity: .75; }
+.brand:focus-visible { outline: 2px solid var(--champagne); outline-offset: 6px; }
+.brand img { height: 48px; width: auto; }
+
+.container {
+    max-width: 920px;
+    margin: 96px auto;
+    padding: 0 28px;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--champagne);
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-family: var(--serif);
+    font-size: 64px;
+    font-weight: 500;
+    line-height: 1.05;
+    margin-bottom: 24px;
+}
+h1 i { color: var(--champagne); }
+
+.intro {
+    color: var(--soft);
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 620px;
+    margin-bottom: 64px;
+}
+
+.section-title {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--soft);
+    margin-bottom: 18px;
+}
+
+/* categories */
+.category {
+    background: var(--mocha);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    margin-bottom: 14px;
+}
+
+.category-button,
+.category-row {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 26px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--ivory);
+}
+
+.category-button { cursor: pointer; }
+.category-button:hover { background: var(--mocha-2); }
+.category-button:focus-visible { outline: 2px solid var(--champagne); outline-offset: -2px; }
+
+.category-label small {
+    display: block;
+    font-family: var(--sans);
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--soft);
+    margin-top: 4px;
+}
+
+.arrow {
+    font-family: var(--sans);
+    font-size: 24px;
+    color: var(--champagne);
+}
+
+.category-content {
+    display: none;
+    padding: 0 30px 30px;
+}
+.category-content.active { display: block; }
+
+.group-title {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--champagne);
+    margin: 22px 0 6px;
+}
+
+/* tiers */
+.tier {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--line);
+    padding: 24px 0;
+    gap: 24px;
+}
+
+.tier .tag {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--soft);
+    margin-bottom: 6px;
+}
+
+.tier h3 {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.tier p.desc {
+    font-size: 14px;
+    color: var(--soft);
+    max-width: 460px;
+}
+
+.tier-action { text-align: right; flex-shrink: 0; }
+
+.price {
+    font-family: var(--serif);
+    font-size: 34px;
+    color: var(--champagne);
+    line-height: 1;
+    margin-bottom: 14px;
+}
+.price small { font-family: var(--sans); font-size: 12px; letter-spacing: 1px; color: var(--soft); }
+
+.tier.lead {
+    background: var(--oxblood);
+    border: 1px solid var(--oxblood);
+    border-radius: 4px;
+    padding: 24px 22px;
+    margin-bottom: 6px;
+}
+.tier.lead + .tier { border-top: none; }
+
+.pay-button {
+    background: var(--champagne);
+    color: var(--cacao);
+    padding: 12px 20px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    border-radius: 2px;
+    display: inline-block;
+    white-space: nowrap;
+    transition: background .2s ease;
+}
+.pay-button:hover { background: var(--ivory); }
+
+.request-button {
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--champagne);
+    text-decoration: none;
+    border-bottom: 1px solid var(--champagne);
+    padding-bottom: 3px;
+    white-space: nowrap;
+}
+.request-button:hover { color: var(--ivory); border-color: var(--ivory); }
+
+.disclaimer {
+    margin-top: 8px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    font-style: italic;
+    color: var(--soft);
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    padding: 36px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--soft);
+    border-top: 1px solid var(--line);
+    margin-top: 96px;
+}
+
+@media (max-width: 640px) {
+    h1 { font-size: 44px; }
+    .container { margin: 56px auto; }
+    .category-button, .category-row { font-size: 23px; padding: 22px; }
+    .category-content { padding: 0 22px 22px; }
+    .tier { flex-direction: column; align-items: flex-start; }
+    .tier-action { text-align: left; }
+    .price { font-size: 28px; }
+}
+</style>
+</head>
+
+<body>
+
+<header><a class="brand" href="https://cocoafiber.com" aria-label="CocoaFiber home"><img src="data:image/png;base64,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" alt="CocoaFiber" width="64" height="48"></a></header>
+
+<main class="container">
+
+<div class="eyebrow">Payments &amp; Partnerships</div>
+
+<p class="intro">
+Welcome to the CocoaFiber payment portal. Choose a category below to explore
+partnership opportunities, request an invoice, or arrange payment for services
+and materials.
+</p>
+
+<div class="section-title">Select a category</div>
+
+<!-- IMPACT IN CACAO -->
+<div class="category">
+
+<button class="category-button" aria-expanded="false" aria-controls="cacao" onclick="toggleCategory(this)">
+<span class="category-label">Impact in Cacao<small>Amsterdam Cocoa Week · February 25, 2027</small></span>
+<span class="arrow" aria-hidden="true">+</span>
+</button>
+
+<div class="category-content" id="cacao">
+
+<p class="group-title">Sponsorship</p>
+
+<div class="tier lead">
+<div>
+<p class="tag">Exclusive</p>
+<h3>Presenting Partner</h3>
+<p class="desc">“Presented by” credit throughout, a voice in The Conversation, a Host Committee seat with 8 invitations, and first pick of the limited edition.</p>
+</div>
+<div class="tier-action">
+<div class="price">€10,000</div>
+<a href="STRIPE_PRESENTING_LINK" class="pay-button">CONTINUE TO PAYMENT</a>
+</div>
+</div>
+
+<div class="tier">
+<div>
+<p class="tag">Signature</p>
+<h3>Experience Partner</h3>
+<p class="desc">A signature tasting, cocktail or installation moment, brand presence throughout the salon, and 4 invitations with curated introductions.</p>
+</div>
+<div class="tier-action">
+<div class="price">€5,000</div>
+<a href="STRIPE_EXPERIENCE_LINK" class="pay-button">CONTINUE TO PAYMENT</a>
+</div>
+</div>
+
+<div class="tier">
+<div>
+<p class="tag">Showcase</p>
+<h3>Innovation Partner</h3>
+<p class="desc">A place in The Materiality of Cacao, a live product demonstration, and 2 invitations with strategic introductions.</p>
+</div>
+<div class="tier-action">
+<div class="price">€2,500</div>
+<a href="STRIPE_INNOVATION_LINK" class="pay-button">CONTINUE TO PAYMENT</a>
+</div>
+</div>
+
+<div class="tier">
+<div>
+<p class="tag">Supporter</p>
+<h3>Patron</h3>
+<p class="desc">Your name in the cacao-paper menu, thanks in the closing remarks, and 1 invitation.</p>
+</div>
+<div class="tier-action">
+<div class="price">€1,000</div>
+<a href="STRIPE_PATRON_LINK" class="pay-button">CONTINUE TO PAYMENT</a>
+</div>
+</div>
+
+<p class="group-title" style="margin-top:34px">In-kind partnership</p>
+
+<div class="tier">
+<div>
+<p class="tag">Valued at €1,000–€5,000+</p>
+<h3>In-Kind Partner</h3>
+<p class="desc">Venue, champagne, chocolate, florals, lighting, gifting, printing, photography or production, recognized at the matching tier.</p>
+</div>
+<div class="tier-action">
+<a class="request-button" href="mailto:info@cocoafiber.com?subject=Impact%20in%20Cacao%20In-Kind%20Partnership">Propose an in-kind partnership →</a>
+</div>
+</div>
+
+<p class="disclaimer">Payments for Impact in Cacao partnership tiers are collected and administered by the event’s convenor, Sustainable Design Impact Hub, a nonprofit organization. Payment processing and documentation are provided through the designated payment platform.</p>
+
+</div>
+</div>
+
+<!-- OTHER CATEGORIES -->
+<div class="category">
+<div class="category-row">
+<span>Biomaterial R&amp;D</span>
+<a class="request-button" href="mailto:info@cocoafiber.com?subject=Biomaterial%20R%26D%20Inquiry">Request invoice →</a>
+</div>
+</div>
+
+<div class="category">
+<div class="category-row">
+<span>Materials &amp; Samples</span>
+<a class="request-button" href="mailto:info@cocoafiber.com?subject=Materials%20and%20Samples">Request invoice →</a>
+</div>
+</div>
+
+<div class="category">
+<div class="category-row">
+<span>Strategic Advisory</span>
+<a class="request-button" href="mailto:info@cocoafiber.com?subject=Strategic%20Advisory">Request invoice →</a>
+</div>
+</div>
+
+</main>
+
+<footer>
+© 2026 CocoaFiber Inc. All rights reserved.
+</footer>
+
+<script>
+function toggleCategory(button) {
+    const content = document.getElementById(button.getAttribute('aria-controls'));
+    const open = content.classList.toggle('active');
+    button.setAttribute('aria-expanded', open);
+    button.querySelector('.arrow').textContent = open ? '−' : '+';
+}
+</script>
+
+</body>
+</html>
